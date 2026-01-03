@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save Lives - Blood Donation Portal</title>
+    <style>
+        /* CSS: Styling with colors, fonts, layout, and animations */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to bottom, #ffeeee, #ffffff);
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: #d32f2f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        nav {
+            background: #b71c1c;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ffeb3b;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.8s ease-in;
+        }
+        section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        form {
+            display: grid;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        input, select, button {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        button {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s;
+        }
+        button:hover {
+            background: #b71c1c;
+            transform: scale(1.05);
+        }
+        .hero {
+            text-align: center;
+            padding: 50px;
+            background: url('https://via.placeholder.com/1200x400?text=Blood+Donation+Hero') no-repeat center/cover;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #d32f2f;
+            color: white;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🩸 Save Lives Blood Donation Portal</h1>
+        <p>Be a hero – Donate Blood Today!</p>
+    </header>
+
+    <nav>
+        <a href="#home" onclick="showSection('home')">Home</a>
+        <a href="#signup" onclick="showSection('signup')">Register as Donor</a>
+        <a href="#login" onclick="showSection('login')">Login</a>
+        <a href="#about" onclick="showSection('about')">About Us</a>
+        <a href="#contact" onclick="showSection('contact')">Contact</a>
+        <a href="#blog" onclick="showSection('blog')">Blog</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- Home Page -->
+        <section id="home" class="active">
+            <div class="hero">
+                <h2>Every Drop Counts</h2>
+                <p>Join thousands of donors saving lives every day.</p>
+                <button onclick="showSection('signup')">Become a Donor Now</button>
+            </div>
+            <h2>Welcome!</h2>
+            <p>This portal helps connect blood donors with those in need. Register today and make a difference.</p>
+        </section>
+
+        <!-- Signup / Donor Registration -->
+        <section id="signup">
+            <h2>Donor Registration</h2>
+            <form id="signupForm">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <select id="bloodGroup" required>
+                    <option value="">Blood Group</option>
+                    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                </select>
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+                <input type="date" id="lastDonation" placeholder="Last Donation Date (optional)">
+                <button type="submit">Register as Donor</button>
+            </form>
+        </section>
+
+        <!-- Login -->
+        <section id="login">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </section>
+
+        <!-- About Us -->
+        <section id="about">
+            <h2>About Us</h2>
+            <p>We are a non-profit organization dedicated to promoting blood donation and ensuring a steady supply for hospitals worldwide.</p>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Email: info@savelives.org | Phone: +1-123-456-7890</p>
+        </section>
+
+        <!-- Blog -->
+        <section id="blog">
+            <h2>Blog</h2>
+            <article>
+                <h3>Why Donate Blood?</h3>
+                <p>One donation can save up to 3 lives...</p>
+            </article>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2025 Save Lives Blood Donation Portal | All Rights Reserved
+    </footer>
+
+    <script>
+        // JavaScript: Navigation, Validation & Interactivity
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Signup Form Validation & Action
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const bloodGroup = document.getElementById('bloodGroup').value;
+            const phone = document.getElementById('phone').value.trim();
+
+            if (name && email.includes('@') && bloodGroup && phone.length >= 10) {
+                alert(`Thank you, ${name}! You are now registered as a ${bloodGroup} blood donor. We'll contact you soon! 🩸`);
+                this.reset();
+            } else {
+                alert('Please fill all fields correctly!');
+            }
+        });
+
+        // Login Form Basic Validation
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            if (email.includes('@')) {
+                alert('Login successful! (Demo mode)');
+                this.reset();
+            } else {
+                alert('Invalid email!');
+            }
+        });
+
+        // Default to Home on load
+        window.onload = () => showSection('home');
+    </script>
+</body>
+</html>
